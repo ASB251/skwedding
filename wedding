@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah &amp; Liya | Wedding Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-deep: #06281f;
+      --emerald: #0b3d2e;
+      --emerald-light: #145c46;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #9c7a1f;
+      --ivory: #fbf8f1;
+      --text-dark: #1d2b25;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      background: radial-gradient(circle at top, #114b39 0%, #06241b 60%, #031510 100%);
+      color: var(--ivory);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Ambient Canvas (Petals & Fireflies) */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Opening Split Curtain / Door Overlay */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      pointer-events: auto;
+      transition: visibility 0.1s linear 1.35s;
+    }
+
+    .curtain-overlay.opened {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .door {
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, transparent 70%),
+        linear-gradient(135deg, #073326 0%, #041d15 100%);
+      position: relative;
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .door-left {
+      border-right: 2px solid var(--gold);
+      justify-content: flex-end;
+    }
+
+    .door-right {
+      border-left: 2px solid var(--gold);
+      justify-content: flex-start;
+    }
+
+    .curtain-overlay.opened .door-left {
+      transform: translateX(-102%);
+    }
+
+    .curtain-overlay.opened .door-right {
+      transform: translateX(102%);
+    }
+
+    .door-frame {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      pointer-events: none;
+    }
+
+    .door-text {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      letter-spacing: 3px;
+      font-size: clamp(0.9rem, 2vw, 1.4rem);
+      padding: 0 28px;
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+
+    /* Wax Seal Button */
+    .seal-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1002;
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.55s ease;
+    }
+
+    .curtain-overlay.opened .seal-container {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.6);
+      pointer-events: none;
+    }
+
+    .seal-subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .wax-seal {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 30%, #f7e9b5 0%, #d4af37 45%, #8f6b14 100%);
+      color: #2b1d03;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.2), 0 18px 40px rgba(0, 0, 0, 0.65);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulseSeal 2.4s infinite;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 12px rgba(212, 175, 55, 0.3), 0 22px 45px rgba(0, 0, 0, 0.8);
+    }
+
+    .wax-seal .monogram {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .wax-seal .tap-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.18), 0 18px 40px rgba(0, 0, 0, 0.65); }
+      50% { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0.04), 0 18px 40px rgba(0, 0, 0, 0.65); }
+    }
+
+    /* Floating Music Toggle */
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 900;
+      background: rgba(11, 61, 46, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: var(--gold);
+      color: #1c1302;
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 90px;
+    }
+
+    section {
+      margin-bottom: 64px;
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(16, 70, 53, 0.68), rgba(6, 33, 25, 0.82));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      text-align: center;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: rgba(251, 248, 241, 0.82);
+      font-size: 1.15rem;
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px auto 26px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 58px 24px 48px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(12, 58, 44, 0.72), rgba(4, 24, 18, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: var(--shadow);
+    }
+
+    .bismillah {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .hero-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(243, 229, 171, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .couple-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.85rem, 4.8vw, 3.4rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.25;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .ampersand {
+      font-family: 'Great Vibes', cursive;
+      display: block;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .hero-date {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: var(--ivory);
+      letter-spacing: 3px;
+      margin-top: 16px;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 1fr));
+      gap: 16px;
+      max-width: 680px;
+      margin: 34px auto 0;
+    }
+
+    .time-box {
+      background: rgba(4, 24, 18, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.08);
+    }
+
+    .time-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .time-label {
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(251, 248, 241, 0.78);
+      margin-top: 8px;
+    }
+
+    /* Couple Cards */
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .person-card {
+      text-align: center;
+      background: rgba(5, 29, 22, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 20px;
+      padding: 30px 22px;
+      transition: transform 0.3s ease;
+    }
+
+    .person-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .photo-frame {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 6px;
+      background: rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #104937, #062219);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1c1302;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .person-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .person-detail {
+      font-size: 1.08rem;
+      color: rgba(251, 248, 241, 0.85);
+      line-height: 1.6;
+    }
+
+    /* Scratch to Reveal Card */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 200px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      background: var(--ivory);
+      color: var(--text-dark);
+      user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle, #fffdf8 0%, #f1e6c8 100%);
+    }
+
+    .scratch-secret h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.85rem;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .scratch-secret p {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #4f4120;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .scratch-actions {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* Events Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .event-card {
+      background: rgba(5, 29, 22, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .event-card h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .event-card p {
+      font-size: 1.05rem;
+      color: rgba(251, 248, 241, 0.86);
+      line-height: 1.65;
+    }
+
+    /* Love Story Timeline */
+    .timeline {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-left: 28px;
+      border-left: 2px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      background: rgba(5, 29, 22, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid #06281f;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+    }
+
+    .timeline-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    /* Time Capsule */
+    .capsule-box {
+      text-align: center;
+      padding: 32px 22px;
+      border-radius: 18px;
+      background: rgba(3, 20, 15, 0.82);
+      border: 1px dashed var(--gold);
+    }
+
+    .capsule-timer {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      color: var(--gold-light);
+      margin: 14px 0;
+      letter-spacing: 1.5px;
+    }
+
+    /* Wishing Wall */
+    .wish-form {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .wish-form input,
+    .wish-form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(4, 24, 18, 0.85);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 1.05rem;
+      outline: none;
+    }
+
+    .wish-form input:focus,
+    .wish-form textarea:focus {
+      border-color: var(--gold-light);
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #211602;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    .wishes-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .wish-card {
+      background: rgba(5, 29, 22, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .wish-author {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .wish-text {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: rgba(251, 248, 241, 0.9);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 0;
+      color: rgba(243, 229, 171, 0.78);
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .door-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Ambient Petals & Fireflies -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Opening Split Doors & Wax Seal -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="door door-left">
+      <div class="door-frame"></div>
+      <span class="door-text">Abdullah</span>
+    </div>
+    <div class="door door-right">
+      <div class="door-frame"></div>
+      <span class="door-text">Liya</span>
+    </div>
+    <div class="seal-container">
+      <div class="seal-subtitle">You Are Cordially Invited</div>
+      <button class="wax-seal" id="openInviteBtn" aria-label="Open Wedding Invitation">
+        <span class="monogram">A &amp; L</span>
+        <span class="tap-text">Tap to Open</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Optional Background Music (Add your MP3 link in src if you want) -->
+  <audio id="bgMusic" loop>
+    <!-- <source src="your-royal-instrumental.mp3" type="audio/mpeg"> -->
+  </audio>
+  <button class="music-btn" id="musicToggle" title="Toggle Music">🎵 Music Off</button>
+
+  <main>
+    <!-- Hero & Live Countdown -->
+    <section class="hero">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="hero-tag">Wedding Celebration &amp; Countdown</div>
+      <h1 class="couple-names">
+        MD ABDULLAH SHEIKH
+        <span class="ampersand">&amp;</span>
+        SUMIYA AFRIN LIYA
+      </h1>
+      <div class="hero-date" id="heroDateText">FRIDAY • 08 JANUARY 2027</div>
+
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="time-box">
+          <div class="time-num" id="days">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-label">Minutes</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-label">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Groom & Bride Section -->
+    <section class="glass-card">
+      <h2 class="section-title">The Bride &amp; Groom</h2>
+      <div class="divider"></div>
+      <div class="couple-grid">
+        <div class="person-card">
+          <div class="photo-frame">
+            <!-- Replace the placeholder div with: <img src="groom.jpg" alt="MD Abdullah Sheikh"> -->
+            <div class="photo-placeholder">
+              <strong>Groom Photo</strong>
+              <span>(Add groom.jpg)</span>
+            </div>
+          </div>
+          <span class="role-badge">The Groom</span>
+          <h3 class="person-name">MD ABDULLAH SHEIKH</h3>
+          <p class="person-detail" id="groomBio">
+            Son of [Father's Name] &amp; [Mother's Name]<br>
+            Details &amp; short bio will be updated soon.
+          </p>
+        </div>
+
+        <div class="person-card">
+          <div class="photo-frame">
+            <!-- Replace the placeholder div with: <img src="bride.jpg" alt="Sumiya Afrin Liya"> -->
+            <div class="photo-placeholder">
+              <strong>Bride Photo</strong>
+              <span>(Add bride.jpg)</span>
+            </div>
+          </div>
+          <span class="role-badge">The Bride</span>
+          <h3 class="person-name">SUMIYA AFRIN LIYA</h3>
+          <p class="person-detail" id="brideBio">
+            Daughter of [Father's Name] &amp; [Mother's Name]<br>
+            Details &amp; short bio will be updated soon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scratch to Reveal Date Card -->
+    <section class="glass-card">
+      <h2 class="section-title">Scratch to Reveal the Big Day</h2>
+      <p class="section-sub">আঙুল বা মাউস দিয়ে সোনালি কার্ডটি ঘষে তারিখ ও ভেন্যু আনলক করুন ✨</p>
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="scratch-secret">
+          <h3>08 January 2027</h3>
+          <p id="scratchVenue">Friday • Evening Ceremony<br>Venue &amp; Time Coming Soon</p>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div class="scratch-actions">
+        <button class="btn-outline" id="resetScratchBtn">Reset Scratch Card</button>
+      </div>
+    </section>
+
+    <!-- Events & Location -->
+    <section class="glass-card">
+      <h2 class="section-title">Wedding Schedule &amp; Venue</h2>
+      <div class="divider"></div>
+      <div class="events-grid">
+        <div class="event-card">
+          <h3>Gaye Holud</h3>
+          <p id="holudDetails">
+            Date: To Be Announced<br>
+            Time: To Be Announced<br>
+            Venue: To Be Announced
+          </p>
+        </div>
+        <div class="event-card">
+          <h3>Nikah &amp; Wedding</h3>
+          <p id="weddingDetails">
+            Date: 08 January 2027<br>
+            Time: 07:00 PM (BST)<br>
+            Venue: To Be Announced
+          </p>
+        </div>
+        <div class="event-card">
+          <h3>Walima / Reception</h3>
+          <p id="walimaDetails">
+            Date: To Be Announced<br>
+            Time: To Be Announced<br>
+            Venue: To Be Announced
+          </p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 26px;">
+        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-gold" id="mapLinkBtn">
+          📍 Open Google Maps Location
+        </a>
+      </div>
+    </section>
+
+    <!-- Story Timeline -->
+    <section class="glass-card">
+      <h2 class="section-title">Their Journey Together</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Chapter 01</div>
+          <h4>The Beginning</h4>
+          <p>দুই পরিবারের সুন্দর উদ্যোগ ও দোয়ার মাধ্যমে নতুন পথচলার শুরু। (পরে আসল তারিখ ও গল্প যোগ করা হবে)</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Chapter 02</div>
+          <h4>Families United</h4>
+          <p>উভয় পরিবারের সম্মতি ও ভালোবাসায় সম্পর্কটি পূর্ণতা পায়।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">08 January 2027</div>
+          <h4>Forever Begins</h4>
+          <p>আল্লাহর রহমতে সারাজীবনের জন্য একসাথে পথচলার শুভ দিন।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time Capsule for 1st Anniversary -->
+    <section class="glass-card">
+      <h2 class="section-title">1st Anniversary Time Capsule</h2>
+      <div class="divider"></div>
+      <div class="capsule-box">
+        <p style="font-size: 1.15rem;">🔒 এই সিক্রেট চিঠিটি তাঁদের ১ম বিবাহবার্ষিকী (০৮ জানুয়ারি ২০২৮)-এর আগে আনলক হবে না।</p>
+        <div class="capsule-timer" id="capsuleTimer">Calculating...</div>
+        <button class="btn-outline" id="capsuleBtn">View Status</button>
+      </div>
+    </section>
+
+    <!-- Live Wishing Wall -->
+    <section class="glass-card">
+      <h2 class="section-title">Best Wishes &amp; Prayers</h2>
+      <p class="section-sub">নবদম্পতির জন্য আপনার দোয়া ও শুভকামনা লিখে যান 💛</p>
+      <form class="wish-form" id="wishForm">
+        <input type="text" id="wishName" placeholder="Your Name / আপনার নাম" required />
+        <textarea id="wishMessage" rows="3" placeholder="Write your wishes / আপনার শুভকামনা লিখুন..." required></textarea>
+        <button type="submit" class="btn-gold">Send Wishes ✨</button>
+      </form>
+      <div class="wishes-list" id="wishesList"></div>
+    </section>
+
+    <footer>
+      <p>Made with love &amp; best wishes for <strong>MD Abdullah Sheikh</strong> &amp; <strong>Sumiya Afrin Liya</strong></p>
+      <p style="font-size: 0.92rem; margin-top: 6px; opacity: 0.75;">May Allah bless their union with endless barakah, happiness, and peace.</p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // EASY CUSTOMIZATION CONFIG (Edit details here before uploading to GitHub)
+    // =========================================================================
+    const WEDDING_CONFIG = {
+      weddingDateISO: "2027-01-08T19:00:00+06:00",
+      anniversaryDateISO: "2028-01-08T00:00:00+06:00",
+      mapsUrl: "https://maps.google.com",
+      groomBio: "Son of [Father's Name] & [Mother's Name]<br>Details & short bio will be updated soon.",
+      brideBio: "Daughter of [Father's Name] & [Mother's Name]<br>Details & short bio will be updated soon.",
+      scratchVenue: "Friday • 07:00 PM (BST)<br>Venue Details Coming Soon",
+      holudDetails: "Date: To Be Announced<br>Time: To Be Announced<br>Venue: To Be Announced",
+      weddingDetails: "Date: 08 January 2027<br>Time: 07:00 PM (BST)<br>Venue: To Be Announced",
+      walimaDetails: "Date: To Be Announced<br>Time: To Be Announced<br>Venue: To Be Announced"
+    };
+
+    // Apply Config
+    document.getElementById("groomBio").innerHTML = WEDDING_CONFIG.groomBio;
+    document.getElementById("brideBio").innerHTML = WEDDING_CONFIG.brideBio;
+    document.getElementById("scratchVenue").innerHTML = WEDDING_CONFIG.scratchVenue;
+    document.getElementById("holudDetails").innerHTML = WEDDING_CONFIG.holudDetails;
+    document.getElementById("weddingDetails").innerHTML = WEDDING_CONFIG.weddingDetails;
+    document.getElementById("walimaDetails").innerHTML = WEDDING_CONFIG.walimaDetails;
+    document.getElementById("mapLinkBtn").href = WEDDING_CONFIG.mapsUrl;
+
+    // 1. Opening Curtain & Wax Seal
+    const curtainOverlay = document.getElementById("curtainOverlay");
+    const openInviteBtn = document.getElementById("openInviteBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    let musicPlaying = false;
+
+    openInviteBtn.addEventListener("click", () => {
+      curtainOverlay.classList.add("opened");
+      document.body.classList.remove("locked");
+      burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
+      if (bgMusic.querySelector("source")) {
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          musicToggle.textContent = "🎵 Music On";
+        }).catch(() => {});
+      }
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (!bgMusic.querySelector("source")) {
+        alert("Add your favorite MP3 link inside <audio id='bgMusic'> in index.html to play music!");
+        return;
+      }
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicPlaying = false;
+        musicToggle.textContent = "🎵 Music Off";
+      } else {
+        bgMusic.play();
+        musicPlaying = true;
+        musicToggle.textContent = "🎵 Music On";
+      }
+    });
+
+    // 2. Live Countdowns (Wedding + 1st Anniversary Time Capsule)
+    const weddingTime = new Date(WEDDING_CONFIG.weddingDateISO).getTime();
+    const anniversaryTime = new Date(WEDDING_CONFIG.anniversaryDateISO).getTime();
+
+    function updateCountdowns() {
+      const now = Date.now();
+      const diff = weddingTime - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownGrid").innerHTML =
+          '<div style="grid-column:1/-1;font-family:Cinzel,serif;font-size:1.6rem;color:#f3e5ab;">Today is the Big Day! Congratulations!</div>';
+      } else {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById("days").textContent = String(d).padStart(2, "0");
+        document.getElementById("hours").textContent = String(h).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+      }
+
+      const capDiff = anniversaryTime - now;
+      if (capDiff <= 0) {
+        document.getElementById("capsuleTimer").textContent = "UNLOCKED! Happy 1st Anniversary!";
+      } else {
+        const cd = Math.floor(capDiff / (1000 * 60 * 60 * 24));
+        const ch = Math.floor((capDiff / (1000 * 60 * 60)) % 24);
+        document.getElementById("capsuleTimer").textContent = `Unlocks in ${cd} Days & ${ch} Hours`;
+      }
+    }
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+
+    document.getElementById("capsuleBtn").addEventListener("click", () => {
+      alert("This time capsule is sealed until 08 January 2028! Come back on their 1st anniversary to read the special letter.");
+    });
+
+    // 3. Scratch to Reveal Canvas
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const scratchCtx = scratchCanvas.getContext("2d");
+    const scratchWrapper = document.getElementById("scratchWrapper");
+    let isDrawing = false;
+
+    function initScratchCard() {
+      const rect = scratchWrapper.getBoundingClientRect();
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+      scratchCtx.globalCompositeOperation = "source-over";
+      const grad = scratchCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+      grad.addColorStop(0, "#b89027");
+      grad.addColorStop(0.5, "#f3e5ab");
+      grad.addColorStop(1, "#9c7a1f");
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      scratchCtx.fillStyle = "#2b1d03";
+      scratchCtx.font = "700 20px Cinzel, serif";
+      scratchCtx.textAlign = "center";
+      scratchCtx.fillText("SCRATCH HERE", scratchCanvas.width / 2, scratchCanvas.height / 2 - 6);
+      scratchCtx.font = "500 15px Cormorant Garamond, serif";
+      scratchCtx.fillText("to reveal the wedding date", scratchCanvas.width / 2, scratchCanvas.height / 2 + 20);
+    }
+
+    function scratchAt(clientX, clientY) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      scratchCtx.globalCompositeOperation = "destination-out";
+      scratchCtx.beginPath();
+      scratchCtx.arc(x, y, 26, 0, Math.PI * 2);
+      scratchCtx.fill();
+    }
+
+    scratchCanvas.addEventListener("mousedown", (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener("mouseup", () => { isDrawing = false; });
+    scratchCanvas.addEventListener("mousemove", (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); });
+
+    scratchCanvas.addEventListener("touchstart", (e) => {
+      isDrawing = true;
+      scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener("touchend", () => { isDrawing = false; });
+    scratchCanvas.addEventListener("touchmove", (e) => {
+      if (isDrawing) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    document.getElementById("resetScratchBtn").addEventListener("click", initScratchCard);
+    window.addEventListener("load", initScratchCard);
+    window.addEventListener("resize", initScratchCard);
+
+    // 4. Wishing Wall (Saved in localStorage)
+    const defaultWishes = [
+      { name: "ASB (Best Friend)", text: "BarakAllahu Lakuma! Wishing Abdullah & Liya vabi a lifetime of love, laughter, and endless blessings." },
+      { name: "Friends Circle", text: "Can't wait for January 8, 2027! May your new chapter together be full of barakah." }
+    ];
+
+    function loadWishes() {
+      const saved = JSON.parse(localStorage.getItem("abdullah_liya_wishes") || "null");
+      return saved || defaultWishes;
+    }
+
+    function renderWishes() {
+      const list = document.getElementById("wishesList");
+      list.innerHTML = "";
+      loadWishes().forEach((w) => {
+        const card = document.createElement("div");
+        card.className = "wish-card";
+        card.innerHTML = `<div class="wish-author">${escapeHtml(w.name)}</div><div class="wish-text">${escapeHtml(w.text)}</div>`;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    document.getElementById("wishForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("wishName").value.trim();
+      const text = document.getElementById("wishMessage").value.trim();
+      if (!name || !text) return;
+      const wishes = loadWishes();
+      wishes.unshift({ name, text });
+      localStorage.setItem("abdullah_liya_wishes", JSON.stringify(wishes));
+      renderWishes();
+      e.target.reset();
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.7);
+    });
+    renderWishes();
+
+    // 5. Ambient Gold Fireflies & Confetti Burst
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const actx = ambientCanvas.getContext("2d");
+    let particles = [];
+    let confetti = [];
+
+    function resizeAmbient() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+    }
+    resizeAmbient();
+    window.addEventListener("resize", resizeAmbient);
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.6 + 1,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: Math.random() * 0.45 + 0.15,
+        alpha: Math.random() * 0.55 + 0.2
+      });
+    }
+
+    function burstConfetti(cx, cy) {
+      const colors = ["#d4af37", "#f3e5ab", "#ffffff", "#e5989b"];
+      for (let i = 0; i < 55; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        confetti.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 90
+        });
+      }
+    }
+
+    function animateAmbient() {
+      actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > ambientCanvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        actx.beginPath();
+        actx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        actx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+        actx.fill();
+      });
+
+      confetti = confetti.filter((c) => c.life > 0);
+      confetti.forEach((c) => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.12;
+        c.life--;
+        actx.globalAlpha = c.life / 90;
+        actx.fillStyle = c.color;
+        actx.fillRect(c.x, c.y, c.size, c.size * 0.6);
+        actx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(animateAmbient);
+    }
+    animateAmbient();
+  </script>
+</body>
+</html>
