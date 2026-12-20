@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Abdullah Sheikh &amp; Sumiya Afrin Liya — Wedding Invitation</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldRoyal: '#0d3b2e',
+            emeraldDeep: '#08271e',
+            goldAntique: '#d4af37',
+            goldSoft: '#e8d089',
+            ivoryWarm: '#faf6f0',
+            ivoryCard: '#fffdf9',
+            blushRose: '#b76e79',
+          },
+          fontFamily: {
+            serifRoyal: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --emerald: #0d3b2e;
+      --emerald-deep: #08271e;
+      --gold: #d4af37;
+      --gold-light: #f0d98c;
+      --ivory: #faf6f0;
+      --rose: #b76e79;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: #1f2e28;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Prevent scrolling while the split-door cover is closed */
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Subtle damask / geometric background texture */
+    .ivory-pattern {
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(13, 59, 46, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* ---------------- SPLIT-DOOR ENVELOPE OVERLAY ---------------- */
+    #door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      perspective: 1600px;
+      pointer-events: auto;
+      transition: visibility 0s linear 1.4s;
+    }
+
+    #door-overlay.opened {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .door-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+        linear-gradient(145deg, #104938 0%, #0d3b2e 55%, #072119 100%);
+      overflow: hidden;
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.25s ease;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .door-left {
+      border-right: 1.5px solid rgba(212, 175, 55, 0.75);
+      transform-origin: left center;
+    }
+
+    .door-right {
+      border-left: 1.5px solid rgba(212, 175, 55, 0.75);
+      transform-origin: right center;
+    }
+
+    /* Slide & slight 3D swing apart */
+    #door-overlay.opened .door-left {
+      transform: translateX(-105%) rotateY(22deg);
+      opacity: 0.92;
+    }
+
+    #door-overlay.opened .door-right {
+      transform: translateX(105%) rotateY(-22deg);
+      opacity: 0.92;
+    }
+
+    /* Ornate inner gold border on doors */
+    .door-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      pointer-events: none;
+    }
+
+    .door-left .door-frame {
+      border-right: none;
+    }
+
+    .door-right .door-frame {
+      border-left: none;
+    }
+
+    /* Center Seal & Content over the seam */
+    #door-center-content {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.7s ease;
+    }
+
+    #door-overlay.opened #door-center-content {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    /* Wax seal / Gold Open Button */
+    .wax-seal-btn {
+      pointer-events: auto;
+      position: relative;
+      background: linear-gradient(135deg, #f3dc93 0%, #d4af37 50%, #a67c1d 100%);
+      color: #08271e;
+      box-shadow:
+        0 0 0 4px rgba(212, 175, 55, 0.25),
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: sealGlow 2.6s ease-in-out infinite;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 0 8px rgba(212, 175, 55, 0.3),
+        0 16px 38px rgba(0, 0, 0, 0.6);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes sealGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 24px rgba(212, 175, 55, 0.35), 0 12px 30px rgba(0, 0, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0.18), 0 0 42px rgba(212, 175, 55, 0.65), 0 12px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    /* ---------------- PETALS CANVAS ---------------- */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* ---------------- ARCH PHOTO FRAME ---------------- */
+    .arch-frame {
+      border-radius: 9999px 9999px 18px 18px;
+      border: 2px solid var(--gold);
+      padding: 6px;
+      background: linear-gradient(180deg, #fffdf9, #f3ead8);
+      box-shadow: 0 14px 32px rgba(13, 59, 46, 0.12);
+    }
+
+    .arch-inner {
+      border-radius: 9999px 9999px 12px 12px;
+      overflow: hidden;
+    }
+
+    /* ---------------- GOLD DIVIDER ---------------- */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    /* ---------------- SCROLL REVEAL ---------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating motion for couple badge */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Countdown card subtle shine */
+    .countdown-box {
+      background: linear-gradient(180deg, #0d3b2e 0%, #092b21 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 14px 28px rgba(13, 59, 46, 0.18);
+    }
+  </style>
+</head>
+<body class="locked ivory-pattern antialiased selection:bg-goldAntique selection:text-emeraldDeep">
+
+  <!-- =========================================================================
+       FLOATING ROSE PETALS & GOLD CONFETTI CANVAS
+  ========================================================================== -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- =========================================================================
+       OPENING SPLIT-DOOR / ENVELOPE COVER
+       Clicking the wax seal smoothly slides both panels apart left & right.
+  ========================================================================== -->
+  <div id="door-overlay" aria-label="Wedding Invitation Cover">
+    <!-- Left Paper Panel -->
+    <div class="door-panel door-left">
+      <div class="door-frame"></div>
+      <!-- Decorative Mandala SVG Half (Left) -->
+      <svg class="absolute -right-44 top-1/2 -translate-y-1/2 w-[22rem] h-[22rem] text-goldAntique/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="54" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M100 10 L114 40 L146 32 L138 64 L170 76 L146 100 L170 124 L138 136 L146 168 L114 160 L100 190 L86 160 L54 168 L62 136 L30 124 L54 100 L30 76 L62 64 L54 32 L86 40 Z" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Right Paper Panel -->
+    <div class="door-panel door-right">
+      <div class="door-frame"></div>
+      <!-- Decorative Mandala SVG Half (Right) -->
+      <svg class="absolute -left-44 top-1/2 -translate-y-1/2 w-[22rem] h-[22rem] text-goldAntique/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="54" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M100 10 L114 40 L146 32 L138 64 L170 76 L146 100 L170 124 L138 136 L146 168 L114 160 L100 190 L86 160 L54 168 L62 136 L30 124 L54 100 L30 76 L62 64 L54 32 L86 40 Z" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Centered Invitation Cover Text & Button -->
+    <div id="door-center-content">
+      <p class="font-bengali text-goldSoft/90 text-xs sm:text-sm tracking-[0.25em] uppercase mb-3">
+        বিসমিল্লাহির রাহমানির রাহিম
+      </p>
+      <p class="text-ivoryWarm/80 text-xs sm:text-sm tracking-[0.3em] uppercase mb-4">
+        Royal Wedding Invitation
+      </p>
+
+      <!-- Monogram Circle -->
+      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-goldAntique/70 bg-emeraldDeep/80 flex items-center justify-center mb-5 shadow-2xl">
+        <span class="font-script text-3xl sm:text-4xl text-goldAntique tracking-wider">A &amp; L</span>
+      </div>
+
+      <h1 class="font-script text-4xl sm:text-6xl text-goldSoft drop-shadow-lg leading-tight mb-2">
+        Abdullah &amp; Liya
+      </h1>
+
+      <p class="text-ivoryWarm/90 tracking-[0.25em] text-xs sm:text-sm uppercase mb-8">
+        08 &bull; January &bull; 2027
+      </p>
+
+      <!-- Wax Seal Open Button -->
+      <button
+        id="open-invitation-btn"
+        type="button"
+        class="wax-seal-btn rounded-full px-8 py-3.5 sm:px-10 sm:py-4 font-semibold tracking-wider text-sm sm:text-base flex items-center gap-2.5 cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 8l8 5 8-5" />
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+        </svg>
+        <span class="font-bengali">খুলুন</span>
+        <span class="opacity-60">/</span>
+        <span class="font-serifRoyal uppercase tracking-[0.15em] font-bold">Open Invitation</span>
+      </button>
+
+      <p class="text-ivoryWarm/55 text-xs mt-5 font-bengali">
+        আমন্ত্রণপত্রটি খুলতে উপরে ক্লিক করুন
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN WEDDING WEBSITE CONTENT
+  ========================================================================== -->
+  <main id="main-content" class="relative z-10">
+
+    <!-- Top Quick Navigation Bar (subtle & mobile friendly) -->
+    <header class="sticky top-0 z-30 bg-ivoryWarm/85 backdrop-blur-md border-b border-goldAntique/25">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#hero" class="font-script text-2xl sm:text-3xl text-emeraldRoyal hover:text-goldAntique transition">
+          A &amp; L
+        </a>
+        <div class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm uppercase tracking-[0.15em] text-emeraldRoyal font-semibold">
+          <a href="#countdown" class="hover:text-blushRose transition">Countdown</a>
+          <a href="#couple" class="hover:text-blushRose transition">Couple</a>
+          <a href="#events" class="hover:text-blushRose transition">Events</a>
+          <a href="#wishes" class="hidden sm:inline hover:text-blushRose transition">Wishes</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =======================================================================
+         SECTION 1: HERO BANNER
+    ======================================================================== -->
+    <section id="hero" class="relative px-4 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-4xl mx-auto">
+        <div class="relative bg-ivoryCard border-2 border-goldAntique/60 rounded-3xl p-7 sm:p-14 text-center shadow-[0_20px_50px_rgba(13,59,46,0.09)]">
+          <!-- Inner decorative border -->
+          <div class="absolute inset-2.5 sm:inset-4 rounded-2xl border border-goldAntique/30 pointer-events-none"></div>
+
+          <!-- Top Corner SVG Flourish -->
+          <div class="flex justify-center mb-4">
+            <svg class="w-12 h-12 text-goldAntique" viewBox="0 0 64 64" fill="none">
+              <path d="M32 8 C36 20, 44 28, 56 32 C44 36, 36 44, 32 56 C28 44, 20 36, 8 32 C20 28, 28 20, 32 8 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(212,175,55,0.12)"/>
+              <circle cx="32" cy="32" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <p class="text-sm sm:text-base italic text-emeraldRoyal/80 mb-1">
+            “In the name of Allah, the Most Gracious, the Most Merciful”
+          </p>
+          <p class="font-bengali text-xs sm:text-sm text-blushRose font-medium mb-6">
+            শুভ বিবাহ &bull; Wedding Ceremony
+          </p>
+
+          <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-emeraldRoyal/75 mb-4">
+            Save The Date
+          </p>
+
+          <!-- Couple Names -->
+          <h2 class="font-serifRoyal font-bold text-2xl sm:text-4xl md:text-5xl text-emeraldRoyal tracking-[0.06em]">
+            MD ABDULLAH SHEIKH
+          </h2>
+
+          <div class="my-2 sm:my-3 flex items-center justify-center gap-4">
+            <span class="h-px w-12 sm:w-20 bg-goldAntique/60"></span>
+            <span class="font-script text-3xl sm:text-5xl text-goldAntique float-slow">&amp;</span>
+            <span class="h-px w-12 sm:w-20 bg-goldAntique/60"></span>
+          </div>
+
+          <h2 class="font-serifRoyal font-bold text-2xl sm:text-4xl md:text-5xl text-emeraldRoyal tracking-[0.06em]">
+            SUMIYA AFRIN LIYA
+          </h2>
+
+          <!-- Date Badge -->
+          <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-3 px-6 py-3 rounded-full bg-emeraldRoyal text-goldSoft border border-goldAntique/60 shadow-lg">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.22em]">Friday</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span>
+            <span class="text-base sm:text-lg font-bold tracking-[0.12em]">08 January 2027</span>
+          </div>
+
+          <p class="mt-6 text-sm sm:text-lg text-emeraldRoyal/80 max-w-xl mx-auto leading-relaxed">
+            Together with our families, we joyfully invite you to join us in celebrating the beginning of our forever.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: LIVE COUNTDOWN TIMER
+    ======================================================================== -->
+    <section id="countdown" class="px-4 py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <p class="font-bengali text-blushRose font-semibold text-base sm:text-lg mb-1">
+          আর মাত্র এতদিন বাকি!
+        </p>
+        <h3 class="text-2xl sm:text-4xl font-bold text-emeraldRoyal tracking-wide mb-3">
+          Counting Down to the Big Day
+        </h3>
+        <div class="gold-divider mb-10">
+          <span class="text-goldAntique text-sm">✦</span>
+        </div>
+
+        <!-- Countdown Grid -->
+        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div class="countdown-box rounded-2xl py-6 px-4 text-center">
+            <div id="days" class="text-4xl sm:text-6xl font-bold text-goldSoft leading-none">00</div>
+            <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-ivoryWarm/80">Days</div>
+            <div class="font-bengali text-xs text-goldSoft/70 mt-0.5">দিন</div>
+          </div>
+
+          <div class="countdown-box rounded-2xl py-6 px-4 text-center">
+            <div id="hours" class="text-4xl sm:text-6xl font-bold text-goldSoft leading-none">00</div>
+            <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-ivoryWarm/80">Hours</div>
+            <div class="font-bengali text-xs text-goldSoft/70 mt-0.5">ঘণ্টা</div>
+          </div>
+
+          <div class="countdown-box rounded-2xl py-6 px-4 text-center">
+            <div id="minutes" class="text-4xl sm:text-6xl font-bold text-goldSoft leading-none">00</div>
+            <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-ivoryWarm/80">Minutes</div>
+            <div class="font-bengali text-xs text-goldSoft/70 mt-0.5">মিনিট</div>
+          </div>
+
+          <div class="countdown-box rounded-2xl py-6 px-4 text-center">
+            <div id="seconds" class="text-4xl sm:text-6xl font-bold text-goldSoft leading-none">00</div>
+            <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-ivoryWarm/80">Seconds</div>
+            <div class="font-bengali text-xs text-goldSoft/70 mt-0.5">সেকেন্ড</div>
+          </div>
+        </div>
+
+        <!-- Celebratory Message (shown automatically when countdown hits zero) -->
+        <div id="countdown-complete" class="hidden mt-8 bg-emeraldRoyal text-goldSoft rounded-2xl p-8 border-2 border-goldAntique shadow-xl">
+          <p class="font-script text-4xl sm:text-5xl mb-2">Mubarak!</p>
+          <p class="text-lg sm:text-xl font-bengali">
+            আজ সেই শুভ দিন! আলহামদুলিল্লাহ — Abdullah &amp; Liya-এর জন্য অনেক অনেক দোয়া ও ভালোবাসা।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: GROOM & BRIDE DEDICATED CARDS
+    ======================================================================== -->
+    <section id="couple" class="px-4 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="uppercase tracking-[0.26em] text-xs sm:text-sm text-blushRose font-semibold mb-2">
+            The Happy Couple
+          </p>
+          <h3 class="text-3xl sm:text-4xl font-bold text-emeraldRoyal">
+            Groom &amp; Bride
+          </h3>
+          <p class="font-bengali text-sm text-emeraldRoyal/70 mt-1">বর ও কনে</p>
+          <div class="gold-divider mt-3">
+            <span class="text-goldAntique text-sm">♥</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <!-- GROOM CARD -->
+          <article class="reveal group bg-ivoryCard rounded-3xl p-7 sm:p-9 border border-goldAntique/45 shadow-[0_14px_35px_rgba(13,59,46,0.08)] hover:-translate-y-1.5 transition duration-500 text-center">
+            <!-- Groom Photo Frame -->
+            <div class="arch-frame w-52 h-64 sm:w-56 sm:h-72 mx-auto mb-6">
+              <div class="arch-inner relative w-full h-full bg-gradient-to-b from-emeraldRoyal to-emeraldDeep flex flex-col items-center justify-center text-goldSoft">
+                <!--
+                  EASY PHOTO REPLACEMENT:
+                  Uncomment the <img> line below and replace "images/groom.jpg" with the real photo path.
+                  <img src="images/groom.jpg" alt="MD Abdullah Sheikh" class="w-full h-full object-cover" />
+                -->
+                <svg class="w-20 h-20 text-goldAntique/80 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" />
+                </svg>
+                <span class="font-script text-3xl text-goldAntique">A</span>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-ivoryWarm/60 mt-1">Photo Coming Soon</span>
+              </div>
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+              The Groom &bull; বর
+            </span>
+
+            <h4 id="groom-name" class="text-2xl sm:text-3xl font-bold text-emeraldRoyal tracking-wide mb-2">
+              MD ABDULLAH SHEIKH
+            </h4>
+
+            <p id="groom-parents" class="text-sm sm:text-base text-emeraldRoyal/75 italic mb-4">
+              Son of Mr. [Father's Name] &amp; Mrs. [Mother's Name]
+            </p>
+
+            <p id="groom-bio" class="text-sm sm:text-base text-emeraldRoyal/80 leading-relaxed">
+              [Short bio placeholder — e.g. profession, city, or a warm line about Abdullah. You can easily update this text anytime before uploading to GitHub.]
+            </p>
+          </article>
+
+          <!-- BRIDE CARD -->
+          <article class="reveal group bg-ivoryCard rounded-3xl p-7 sm:p-9 border border-goldAntique/45 shadow-[0_14px_35px_rgba(13,59,46,0.08)] hover:-translate-y-1.5 transition duration-500 text-center">
+            <!-- Bride Photo Frame -->
+            <div class="arch-frame w-52 h-64 sm:w-56 sm:h-72 mx-auto mb-6">
+              <div class="arch-inner relative w-full h-full bg-gradient-to-b from-[#6e2c39] to-[#4a1c25] flex flex-col items-center justify-center text-goldSoft">
+                <!--
+                  EASY PHOTO REPLACEMENT:
+                  Uncomment the <img> line below and replace "images/bride.jpg" with the real photo path.
+                  <img src="images/bride.jpg" alt="Sumiya Afrin Liya" class="w-full h-full object-cover" />
+                -->
+                <svg class="w-20 h-20 text-goldAntique/80 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" />
+                </svg>
+                <span class="font-script text-3xl text-goldAntique">L</span>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-ivoryWarm/60 mt-1">Photo Coming Soon</span>
+              </div>
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-blushRose/15 text-blushRose text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+              The Bride &bull; কনে
+            </span>
+
+            <h4 id="bride-name" class="text-2xl sm:text-3xl font-bold text-emeraldRoyal tracking-wide mb-2">
+              SUMIYA AFRIN LIYA
+            </h4>
+
+            <p id="bride-parents" class="text-sm sm:text-base text-emeraldRoyal/75 italic mb-4">
+              Daughter of Mr. [Father's Name] &amp; Mrs. [Mother's Name]
+            </p>
+
+            <p id="bride-bio" class="text-sm sm:text-base text-emeraldRoyal/80 leading-relaxed">
+              [Short bio placeholder — e.g. education, city, or a sweet line about Liya. Easy to edit directly in the HTML file.]
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: WEDDING EVENTS & VENUE SCHEDULE
+    ======================================================================== -->
+    <section id="events" class="px-4 py-14 sm:py-20 bg-emeraldRoyal/[0.04] border-y border-goldAntique/25">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="uppercase tracking-[0.26em] text-xs sm:text-sm text-blushRose font-semibold mb-2">
+            When &amp; Where
+          </p>
+          <h3 class="text-3xl sm:text-4xl font-bold text-emeraldRoyal">
+            Wedding Events &amp; Schedule
+          </h3>
+          <p class="font-bengali text-sm text-emeraldRoyal/70 mt-1">অনুষ্ঠানের সময়সূচি ও স্থান</p>
+          <div class="gold-divider mt-3">
+            <span class="text-goldAntique text-sm">✦</span>
+          </div>
+        </div>
+
+        <!-- Event cards are populated dynamically from the WEDDING_CONFIG object at the bottom of this file -->
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: BEST WISHES & PRAYERS
+    ======================================================================== -->
+    <section id="wishes" class="px-4 py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="bg-gradient-to-br from-emeraldRoyal to-emeraldDeep text-ivoryWarm rounded-3xl p-8 sm:p-14 text-center border-2 border-goldAntique/70 shadow-2xl relative overflow-hidden">
+          <!-- Subtle corner ornament -->
+          <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full border border-goldAntique/20 pointer-events-none"></div>
+          <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full border border-goldAntique/20 pointer-events-none"></div>
+
+          <p class="font-bengali text-goldSoft text-sm tracking-[0.2em] uppercase mb-3">
+            দোয়া ও শুভকামনা
+          </p>
+          <h3 class="font-script text-4xl sm:text-5xl text-goldSoft mb-5">
+            With Best Wishes &amp; Prayers
+          </h3>
+
+          <p class="text-base sm:text-lg leading-relaxed text-ivoryWarm/90 mb-6">
+            Dear <strong>Abdullah</strong> &amp; <strong>Liya</strong>,<br />
+            May Allah bless your union with endless love, barakah, laughter, and understanding.
+            Wishing you both a lifetime of happiness and a beautiful journey together!
+          </p>
+
+          <p class="font-bengali text-sm sm:text-base text-goldSoft/90 mb-8">
+            “বারাকাল্লাহু লাকুমা ওয়া বারাকা আলাইকুমা ওয়া জামাআ বাইনাকুমা ফি খাইর।”
+          </p>
+
+          <div class="inline-block border-t border-goldAntique/40 pt-4 px-6">
+            <p class="text-xs uppercase tracking-[0.25em] text-ivoryWarm/65">Warm Regards</p>
+            <p id="sender-name" class="text-lg font-semibold text-goldSoft mt-1">
+              With Love from Your Friend
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emeraldDeep text-ivoryWarm/75 py-8 px-4 text-center border-t border-goldAntique/30">
+      <p class="font-script text-3xl text-goldAntique mb-1">Abdullah &amp; Liya</p>
+      <p class="text-xs tracking-[0.25em] uppercase">08 January 2027 &bull; Dhaka, Bangladesh</p>
+      <p class="text-[11px] text-ivoryWarm/45 mt-3">Made with love &amp; best wishes</p>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       EASY CONFIGURATION & INTERACTIVE JAVASCRIPT
+       Change your wedding details, dates, venues, and Google Maps links here!
+  ========================================================================== -->
+  <script>
+    /**
+     * ------------------------------------------------------------------------
+     * 1. EASY-TO-EDIT WEDDING CONFIGURATION
+     *    Just update the values below before uploading to GitHub Pages.
+     * ------------------------------------------------------------------------
+     */
+    const WEDDING_CONFIG = {
+      // Target date & time for the live countdown (Bangladesh Standard Time +06:00)
+      countdownTargetISO: '2027-01-08T19:00:00+06:00',
+
+      // Couple info
+      groomName: 'MD ABDULLAH SHEIKH',
+      groomParents: "Son of Mr. [Father's Name] & Mrs. [Mother's Name]",
+      groomBio: "Wishing a joyful new chapter to MD Abdullah Sheikh. Update this short bio and add a photo in the HTML file anytime.",
+
+      brideName: 'SUMIYA AFRIN LIYA',
+      brideParents: "Daughter of Mr. [Father's Name] & Mrs. [Mother's Name]",
+      brideBio: "Welcoming Sumiya Afrin Liya with prayers and love. Update this short bio and add a photo in the HTML file anytime.",
+
+      // Your name for the Best Wishes card
+      senderName: 'With Love from Your Friend',
+
+      // Wedding events list (Holud, Akdh/Wedding, Reception/Bou Bhat)
+      events: [
+        {
+          title: 'Holud / Gaye Holud',
+          bengali: 'গায়ে হলুদ',
+          date: 'January 07, 2027 (TBD)',
+          time: '6:30 PM onwards',
+          venue: 'Venue Name Placeholder',
+          address: 'Street Address, Area, Dhaka, Bangladesh',
+          mapUrl: 'https://maps.google.com/?q=Dhaka,Bangladesh',
+          icon: '🌼',
+        },
+        {
+          title: 'Akdh / Wedding Ceremony',
+          bengali: 'বিবাহ ও আকদ',
+          date: 'Friday, January 08, 2027',
+          time: '7:00 PM onwards',
+          venue: 'Convention Hall Placeholder',
+          address: 'Main Road, Area, Dhaka, Bangladesh',
+          mapUrl: 'https://maps.google.com/?q=Dhaka,Bangladesh',
+          icon: '💍',
+        },
+        {
+          title: 'Reception / Bou Bhat',
+          bengali: 'বৌভাত / সংবর্ধনা',
+          date: 'January 09, 2027 (TBD)',
+          time: '1:00 PM – 4:30 PM',
+          venue: 'Community Center Placeholder',
+          address: 'Block / Sector, Area, Dhaka, Bangladesh',
+          mapUrl: 'https://maps.google.com/?q=Dhaka,Bangladesh',
+          icon: '✨',
+        },
+      ],
+    };
+
+    /**
+     * ------------------------------------------------------------------------
+     * 2. POPULATE CONFIG DATA INTO THE PAGE
+     * ------------------------------------------------------------------------
+     */
+    function applyWeddingConfig() {
+      document.getElementById('groom-name').textContent = WEDDING_CONFIG.groomName;
+      document.getElementById('groom-parents').textContent = WEDDING_CONFIG.groomParents;
+      document.getElementById('groom-bio').textContent = WEDDING_CONFIG.groomBio;
+
+      document.getElementById('bride-name').textContent = WEDDING_CONFIG.brideName;
+      document.getElementById('bride-parents').textContent = WEDDING_CONFIG.brideParents;
+      document.getElementById('bride-bio').textContent = WEDDING_CONFIG.brideBio;
+
+      document.getElementById('sender-name').textContent = WEDDING_CONFIG.senderName;
+
+      const eventsGrid = document.getElementById('events-grid');
+      eventsGrid.innerHTML = WEDDING_CONFIG.events
+        .map(
+          (ev) => `
+          <div class="reveal bg-ivoryCard rounded-3xl p-7 border border-goldAntique/45 shadow-[0_12px_30px_rgba(13,59,46,0.07)] flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+            <div>
+              <div class="w-14 h-14 mx-auto rounded-full bg-emeraldRoyal/10 border border-goldAntique/40 flex items-center justify-center text-2xl mb-4">
+                ${ev.icon}
+              </div>
+              <h4 class="text-xl sm:text-2xl font-bold text-emeraldRoyal text-center">${ev.title}</h4>
+              <p class="font-bengali text-xs text-blushRose font-medium text-center mb-5">${ev.bengali}</p>
+
+              <div class="space-y-3 text-sm sm:text-base text-emeraldRoyal/85 border-t border-goldAntique/25 pt-4">
+                <p class="flex items-start gap-2.5">
+                  <span class="text-goldAntique font-bold">📅</span>
+                  <span><strong>Date:</strong> ${ev.date}</span>
+                </p>
+                <p class="flex items-start gap-2.5">
+                  <span class="text-goldAntique font-bold">⏰</span>
+                  <span><strong>Time:</strong> ${ev.time}</span>
+                </p>
+                <p class="flex items-start gap-2.5">
+                  <span class="text-goldAntique font-bold">📍</span>
+                  <span><strong>Venue:</strong> ${ev.venue}<br /><span class="text-xs text-emeraldRoyal/65">${ev.address}</span></span>
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="${ev.mapUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emeraldRoyal text-goldSoft text-xs sm:text-sm uppercase tracking-[0.14em] font-semibold hover:bg-goldAntique hover:text-emeraldDeep transition"
+            >
+              <span>View on Google Maps</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * ------------------------------------------------------------------------
+     * 3. LIVE COUNTDOWN TIMER
+     * ------------------------------------------------------------------------
+     */
+    function startCountdown() {
+      const targetTime = new Date(WEDDING_CONFIG.countdownTargetISO).getTime();
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+      const gridEl = document.getElementById('countdown-grid');
+      const completeEl = document.getElementById('countdown-complete');
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function update() {
+        const now = Date.now();
+        const distance = targetTime - now;
+
+        if (distance <= 0) {
+          gridEl.classList.add('hidden');
+          completeEl.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    /**
+     * ------------------------------------------------------------------------
+     * 4. SPLIT-DOOR ENVELOPE TRANSITION + PETALS BURST
+     * ------------------------------------------------------------------------
+     */
+    function initSplitDoor() {
+      const overlay = document.getElementById('door-overlay');
+      const openBtn = document.getElementById('open-invitation-btn');
+
+      openBtn.addEventListener('click', () => {
+        overlay.classList.add('opened');
+        document.body.classList.remove('locked');
+        // Launch gentle floating rose petals & gold confetti
+        startPetalsAnimation();
+      });
+    }
+
+    /**
+     * ------------------------------------------------------------------------
+     * 5. FLOATING ROSE PETALS & GOLD CONFETTI CANVAS
+     * ------------------------------------------------------------------------
+     */
+    let petalsStarted = false;
+    function startPetalsAnimation() {
+      if (petalsStarted) return;
+      petalsStarted = true;
+
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const colors = [
+        'rgba(212, 175, 55, 0.72)', // antique gold
+        'rgba(232, 208, 137, 0.75)', // soft gold
+        'rgba(183, 110, 121, 0.58)', // blush rose
+        'rgba(214, 150, 158, 0.5)',  // light rose petal
+      ];
+
+      const petalCount = Math.min(36, Math.floor(window.innerWidth / 32));
+      const petals = Array.from({ length: petalCount }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        size: 5 + Math.random() * 7,
+        speedY: 0.9 + Math.random() * 1.4,
+        speedX: (Math.random() - 0.5) * 0.8,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        isCircle: Math.random() > 0.72,
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of petals) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.35;
+          p.angle += p.spin;
+
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+
+          if (p.isCircle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Soft petal oval shape
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    /**
+     * ------------------------------------------------------------------------
+     * 6. SCROLL-REVEAL ANIMATIONS (IntersectionObserver)
+     * ------------------------------------------------------------------------
+     */
+    function initScrollReveal() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    // Initialize everything on load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyWeddingConfig();
+      startCountdown();
+      initSplitDoor();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
